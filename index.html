@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spider TV — Free UC Hub</title>
+  <meta name="description" content="مركز مكافآت وشدات مجتمعي لقناة Spider TV — شاهد الفيديوهات لفتح الأكواد وتابع تقدمك." />
+  <meta name="theme-color" content="#7c3aed" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Spider TV — Free UC Hub" />
+  <meta property="og:description" content="شاهد الفيديوهات لفتح أكواد المكافآت وتابع تقدمك خطوة بخطوة." />
+  <meta property="og:image" content="https://i.ytimg.com/vi/FgGlCqtlp8I/hqdefault.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Spider TV — Free UC Hub" />
+  <meta name="twitter:description" content="شاهد الفيديوهات لفتح أكواد المكافآت وتابع تقدمك خطوة بخطوة." />
+  <meta name="twitter:image" content="https://i.ytimg.com/vi/FgGlCqtlp8I/hqdefault.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #090b12;
+      --bg-card: #121624;
+      --bg-elevated: #191f33;
+      --accent-purple: #7c3aed;
+      --accent-cyan: #06b6d4;
+      --accent-gold: #f59e0b;
+      --accent-red: #ef4444;
+      --accent-green: #10b981;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
+      --header-h: 74px;
+      --footer-h: 56px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      height: 100%;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Cairo', 'Inter', system-ui, sans-serif;
+      overflow: hidden;
+    }
+
+    .ambient-bg {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(124, 58, 237, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(6, 182, 212, 0.14), transparent 42%),
+        radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.05), transparent 60%);
+    }
+
+    .app-shell {
+      position: relative; z-index: 1; height: 100vh;
+      display: flex; flex-direction: column; transition: filter 0.35s ease;
+    }
+
+    .app-shell.blurred { filter: blur(12px) saturate(0.8); pointer-events: none; user-select: none; }
+
+    header.top-header {
+      position: fixed; top: 0; left: 0; right: 0; height: var(--header-h); z-index: 30;
+      background: rgba(11, 14, 24, 0.92); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between;
+      padding: 0 18px; gap: 12px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+    .promo-badge {
+      background: linear-gradient(135deg, var(--accent-gold), #ea580c); color: #090b12;
+      font-weight: 900; font-size: 0.85rem; padding: 7px 14px; border-radius: 999px; white-space: nowrap;
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.35); animation: pulseGlow 2.4s infinite ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 12px rgba(245, 158, 11, 0.3); }
+      50% { box-shadow: 0 0 24px rgba(245, 158, 11, 0.65); }
+    }
+
+    .progress-pill {
+      background: var(--bg-elevated); border: 1px solid rgba(6, 182, 212, 0.35); color: var(--text-main);
+      font-size: 0.82rem; font-weight: 700; padding: 6px 12px; border-radius: 12px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 340px;
+    }
+
+    .header-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .channel-brand {
+      display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text-main);
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+      padding: 5px 12px 5px 8px; border-radius: 999px; transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .channel-brand:hover { transform: translateY(-1px) scale(1.02); border-color: var(--accent-cyan); }
+
+    .channel-avatar {
+      width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--accent-gold); background: #1b1f34;
+    }
+
+    .channel-name { font-weight: 900; font-size: 0.98rem; letter-spacing: 0.3px; direction: ltr; unicode-bidi: isolate; }
+
+    .lang-mini-select {
+      background: var(--bg-elevated); color: var(--text-main); border: 1px solid var(--border);
+      border-radius: 10px; padding: 6px 8px; font-family: inherit; font-size: 0.78rem; cursor: pointer;
+    }
+
+    .icon-btn {
+      background: var(--bg-elevated); color: var(--text-main); border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 10px; padding: 6px 12px; font-family: inherit; font-size: 0.8rem; font-weight: 800;
+      cursor: pointer; white-space: nowrap;
+    }
+
+    .icon-btn:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
+
+    main.scroll-area {
+      margin-top: var(--header-h); margin-bottom: var(--footer-h);
+      height: calc(100vh - var(--header-h) - var(--footer-h));
+      overflow-y: auto; padding: 20px 18px 28px; scroll-behavior: smooth;
+    }
+
+    main.scroll-area::-webkit-scrollbar { width: 8px; }
+    main.scroll-area::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--accent-purple), var(--accent-cyan)); border-radius: 999px;
+    }
+
+    .section-banner {
+      max-width: 1380px; margin: 0 auto 14px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 14px;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.16), rgba(6, 182, 212, 0.12));
+      border: 1px solid var(--border); border-radius: 16px; padding: 14px 18px;
+    }
+
+    .section-banner h1 { font-size: 1.15rem; font-weight: 900; }
+    .section-banner p { font-size: 0.88rem; color: var(--text-muted); }
+
+    .toolbar {
+      max-width: 1380px; margin: 0 auto 18px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px;
+    }
+
+    .toolbar-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: 1; min-width: 240px; }
+
+    .search-input {
+      flex: 1; min-width: 200px; background: var(--bg-dark); border: 1px solid var(--border);
+      color: var(--text-main); border-radius: 11px; padding: 9px 12px; font-family: inherit;
+      font-size: 0.86rem; outline: none;
+    }
+
+    .search-input:focus { border-color: var(--accent-cyan); }
+
+    .filter-btn {
+      background: var(--bg-elevated); color: var(--text-muted); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 12px; font-family: inherit; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan)); color: #fff; border-color: transparent;
+    }
+
+    .toolbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .overall-meter { min-width: 210px; display: flex; flex-direction: column; gap: 4px; }
+    .overall-meter-top { display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 800; color: #cbd5e1; }
+
+    .videos-grid {
+      max-width: 1380px; margin: 0 auto; display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1; text-align: center; padding: 36px 18px;
+      background: var(--bg-card); border: 1px dashed var(--border); border-radius: 16px;
+      color: var(--text-muted); font-weight: 700;
+    }
+
+    @media (max-width: 1180px) { .videos-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 760px) {
+      header.top-header { padding: 0 10px; gap: 6px; }
+      .promo-badge { font-size: 0.7rem; padding: 5px 8px; }
+      .progress-pill { display: none; }
+      .channel-avatar { width: 32px; height: 32px; }
+      .channel-name { font-size: 0.8rem; }
+      .icon-btn { padding: 5px 8px; font-size: 0.74rem; }
+      .videos-grid { grid-template-columns: 1fr; gap: 16px; }
+    }
+
+    .video-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .video-card.tracking { border-color: var(--accent-gold); box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35); }
+    .video-card:hover {
+      transform: translateY(-5px) scale(1.012); border-color: rgba(6, 182, 212, 0.55);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55), 0 0 24px rgba(124, 58, 237, 0.22);
+    }
+
+    .thumb-link {
+      position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden;
+      background: linear-gradient(90deg, #0d111d 25%, #182036 50%, #0d111d 75%);
+      background-size: 200% 100%; text-decoration: none;
+    }
+
+    .thumb-link.loading { animation: shimmer 1.2s infinite linear; }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+    .thumb-link img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; display: block; }
+    .video-card:hover .thumb-link img { transform: scale(1.06); }
+
+    .retry-thumb-btn {
+      position: absolute; inset: 0; margin: auto; width: fit-content; height: fit-content; z-index: 4;
+      background: rgba(15, 23, 42, 0.92); color: #fde68a; border: 1px solid var(--accent-gold);
+      border-radius: 10px; padding: 6px 12px; font-family: inherit; font-size: 0.78rem; font-weight: 800;
+      cursor: pointer; display: none;
+    }
+
+    .thumb-link.failed .retry-thumb-btn { display: inline-block; }
+
+    .play-overlay {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      background: rgba(5, 7, 13, 0.25); transition: background 0.2s ease;
+    }
+
+    .thumb-link:hover .play-overlay { background: rgba(5, 7, 13, 0.45); }
+
+    .play-circle {
+      width: 54px; height: 54px; border-radius: 50%; background: rgba(220, 38, 38, 0.94);
+      color: #fff; font-size: 1.25rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    .duration-tag {
+      position: absolute; bottom: 8px; inset-inline-end: 8px; background: rgba(0, 0, 0, 0.84);
+      color: #fff; font-size: 0.74rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; direction: ltr;
+    }
+
+    .status-tag {
+      position: absolute; top: 8px; inset-inline-start: 8px; background: rgba(16, 185, 129, 0.92);
+      color: #052e16; font-size: 0.72rem; font-weight: 900; padding: 3px 9px; border-radius: 999px; display: none;
+    }
+
+    .video-card.completed .status-tag { display: inline-block; }
+    .video-body { padding: 13px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+    .video-meta-row { display: flex; align-items: flex-start; gap: 10px; }
+
+    .mini-avatar {
+      width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+      border: 1px solid rgba(245, 158, 11, 0.5);
+    }
+
+    .video-title {
+      font-size: 0.92rem; font-weight: 800; line-height: 1.42; color: var(--text-main);
+      text-decoration: none; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+
+    .video-title:hover { color: var(--accent-cyan); }
+    .video-stats { font-size: 0.78rem; color: var(--text-muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .progress-wrap { display: flex; flex-direction: column; gap: 4px; }
+    .progress-label-row { display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--text-muted); font-weight: 700; }
+    .progress-track { height: 8px; background: rgba(255, 255, 255, 0.08); border-radius: 999px; overflow: hidden; }
+    .progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan), var(--accent-gold));
+      border-radius: 999px; transition: width 0.25s ease;
+    }
+
+    .code-status-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; font-weight: 800; color: var(--text-muted); }
+    .code-badge.ready { color: var(--accent-green); }
+    .code-badge.copied { color: var(--accent-cyan); }
+    .code-badge.running { color: var(--accent-gold); }
+
+    .code-box {
+      margin-top: auto; background: var(--bg-elevated); border: 1px dashed rgba(245, 158, 11, 0.45);
+      border-radius: 12px; padding: 9px 11px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+
+    .code-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 800; font-size: 0.86rem; color: #fde68a; letter-spacing: 0.7px;
+      direction: ltr; user-select: all; transition: filter 0.35s ease;
+    }
+
+    .code-box.locked .code-value { filter: blur(7px); user-select: none; pointer-events: none; }
+
+    .copy-code-btn {
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan)); color: #fff;
+      border: none; border-radius: 8px; padding: 6px 11px; font-family: inherit; font-size: 0.76rem;
+      font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+
+    .copy-code-btn:disabled { opacity: 0.45; cursor: not-allowed; background: #334155; }
+    .watch-hint { font-size: 0.72rem; color: var(--text-muted); text-align: center; direction: ltr; }
+
+    .info-panel, .bottom-uc-section {
+      max-width: 1380px; margin: 24px auto 0;
+      background: linear-gradient(145deg, rgba(18, 22, 36, 0.96), rgba(25, 31, 51, 0.96));
+      border: 1px solid var(--border); border-radius: 18px; padding: 20px;
+      display: flex; flex-direction: column; gap: 12px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .bottom-uc-section { border-color: rgba(245, 158, 11, 0.35); }
+    .faq-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 900px) { .faq-grid { grid-template-columns: 1fr; } }
+
+    .faq-card { background: var(--bg-dark); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+    .faq-card h3 { font-size: 0.92rem; color: var(--accent-cyan); margin-bottom: 6px; }
+    .faq-card p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.55; }
+
+    .bottom-uc-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .bottom-uc-header h2, .info-panel h2 { font-size: 1.15rem; font-weight: 900; color: var(--accent-gold); }
+
+    .bottom-uc-link {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, var(--accent-gold), #ea580c); color: #090b12;
+      font-weight: 900; font-size: 0.9rem; text-decoration: none; padding: 10px 16px; border-radius: 12px;
+    }
+
+    .tutorial-label {
+      display: inline-flex; width: fit-content; align-items: center;
+      background: rgba(6, 182, 212, 0.14); color: var(--accent-cyan);
+      border: 1px solid rgba(6, 182, 212, 0.35); padding: 5px 12px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 800;
+    }
+
+    .tutorial-thumb-link {
+      position: relative; display: block; width: 100%; max-width: 760px; aspect-ratio: 16 / 9;
+      border-radius: 14px; overflow: hidden; border: 1px solid var(--border);
+      background: #05070d; text-decoration: none;
+    }
+
+    .tutorial-thumb-link img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    footer.bottom-footer {
+      position: fixed; bottom: 0; left: 0; right: 0; height: var(--footer-h); z-index: 30;
+      background: rgba(11, 14, 24, 0.95); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+      gap: 14px; flex-wrap: wrap; font-weight: 800; font-size: 0.86rem; color: var(--text-muted); padding: 0 12px;
+    }
+
+    footer.bottom-footer span { color: var(--accent-gold); direction: ltr; }
+    .footer-link-btn {
+      background: none; border: none; color: var(--accent-cyan); font-family: inherit;
+      font-size: 0.82rem; font-weight: 800; cursor: pointer; text-decoration: underline;
+    }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60; background: rgba(4, 6, 12, 0.72);
+      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); display: none;
+      align-items: center; justify-content: center; padding: 18px;
+    }
+
+    .modal-backdrop.active { display: flex; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+
+    .modal-card {
+      width: 100%; max-width: 490px; background: linear-gradient(165deg, #161b2e, #0e1220);
+      border: 1px solid rgba(124, 58, 237, 0.45); border-radius: 22px; padding: 26px 24px;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75); display: flex; flex-direction: column; gap: 16px;
+    }
+
+    .modal-card h2 { font-size: 1.3rem; font-weight: 900; text-align: center; }
+    .modal-card p.desc { font-size: 0.9rem; color: var(--text-muted); text-align: center; line-height: 1.65; }
+    .rules-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .rules-list li {
+      background: var(--bg-dark); border: 1px solid var(--border); border-radius: 12px;
+      padding: 11px 13px; font-size: 0.86rem; line-height: 1.6; color: #e2e8f0;
+    }
+
+    .field-group { display: flex; flex-direction: column; gap: 6px; }
+    .field-group label { font-size: 0.84rem; font-weight: 700; color: #cbd5e1; }
+    .field-group input, .field-group select {
+      width: 100%; background: var(--bg-dark); border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-main); padding: 12px 14px; border-radius: 12px; font-family: inherit;
+      font-size: 0.95rem; outline: none;
+    }
+
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      flex: 1; min-width: 120px; border: none; border-radius: 12px; padding: 12px 16px;
+      font-family: inherit; font-size: 0.92rem; font-weight: 800; cursor: pointer;
+      text-decoration: none; text-align: center; display: inline-flex; align-items: center;
+      justify-content: center; gap: 8px;
+    }
+
+    .btn-youtube { background: linear-gradient(135deg, #dc2626, #991b1b); color: #fff; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan)); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, var(--accent-gold), #d97706); color: #090b12; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.07); color: var(--text-main); border: 1px solid var(--border); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .share-box {
+      background: var(--bg-dark); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; font-size: 0.82rem; color: #7dd3fc; direction: ltr; text-align: center; word-break: break-all;
+    }
+
+    .sub-check-note { font-size: 0.8rem; color: #fde68a; text-align: center; min-height: 20px; }
+
+    .toast {
+      position: fixed; bottom: calc(var(--footer-h) + 16px); left: 50%;
+      transform: translateX(-50%) translateY(20px); z-index: 90; background: #0f172a;
+      color: #fff; border: 1px solid var(--accent-cyan); padding: 10px 18px; border-radius: 999px;
+      font-size: 0.86rem; font-weight: 800; opacity: 0; pointer-events: none;
+      transition: all 0.25s ease; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg"></div>
+
+  <div class="app-shell" id="appShell">
+    <header class="top-header">
+      <div class="header-left">
+        <div class="promo-badge" id="promoBadge">اربح شدات مجانا</div>
+        <div class="progress-pill" id="headerGreeting">هلا — انت كملت 0 / 20</div>
+      </div>
+
+      <div class="header-right">
+        <button class="icon-btn" id="openRulesBtn" type="button">القوانين</button>
+        <select class="lang-mini-select" id="headerLangSelect" aria-label="Language">
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+        </select>
+
+        <a class="channel-brand" href="https://www.youtube.com/@SpiderTV-1st" target="_blank" rel="noopener noreferrer">
+          <img
+            class="channel-avatar"
+            src="https://yt3.googleusercontent.com/ytc/AIdro_kSpiderTV=s176-c-k-c0x00ffffff-no-rj"
+            alt="Spider TV"
+            onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2280%22><rect width=%2280%22 height=%2280%22 rx=%2240%22 fill=%22%237c3aed%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22bold%22 font-size=%2228%22>ST</text></svg>'"
+          />
+          <span class="channel-name">Spider TV</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="scroll-area" id="scrollArea">
+      <section class="section-banner">
+        <div>
+          <h1 id="sectionTitle">فيديوهات مكافآت الشدات (20 فيديو)</h1>
+          <p id="sectionDesc">اضغط على أي فيديو لفتحه في يوتيوب؛ يبدأ العد تلقائياً ويستمر بالوقت الحقيقي حتى انتهاء مدة الفيديو للحصول على المكافأة</p>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="أدوات البحث والتصفية">
+        <div class="toolbar-left">
+          <input class="search-input" id="searchInput" type="search" placeholder="ابحث عن فيديو أو كود..." />
+          <button class="filter-btn active" data-filter="all" type="button" id="filterAll">الكل</button>
+          <button class="filter-btn" data-filter="incomplete" type="button" id="filterIncomplete">غير مكتمل</button>
+          <button class="filter-btn" data-filter="completed" type="button" id="filterCompleted">مكتمل</button>
+        </div>
+        <div class="toolbar-right">
+          <div class="overall-meter">
+            <div class="overall-meter-top">
+              <span id="overallLabel">التقدم الكلي</span>
+              <span id="overallStats">0 / 20 (0%)</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="overallFill"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="videos-grid" id="videosGrid"></section>
+
+      <section class="bottom-uc-section" aria-label="شحن شدات ببجي مجانا بنفسك">
+        <div class="bottom-uc-header">
+          <h2>شحن شدات ببجي مجانا بنفسك</h2>
+          <a
+            class="bottom-uc-link"
+            href="https://lootplay.app/r/4751183"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            رابط تحميل تطبيق شحن شدات مجانا من هنا
+          </a>
+        </div>
+        <div class="tutorial-label">فيديو الشرح</div>
+        <a
+          class="tutorial-thumb-link"
+          href="https://youtu.be/FgGlCqtlp8I?si=2J5doHvMP7iLEkKG"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="فيديو الشرح"
+        >
+          <img
+            src="https://i.ytimg.com/vi/FgGlCqtlp8I/hqdefault.jpg"
+            alt="فيديو الشرح"
+            loading="lazy"
+            onerror="handleThumbFallback(this, 'FgGlCqtlp8I')"
+          />
+          <span class="play-overlay"><span class="play-circle">▶</span></span>
+        </a>
+      </section>
+
+      <section class="info-panel" aria-label="كيف تعمل المكافآت">
+        <h2 id="faqHeading">كيف تعمل المكافآت والشفافية؟</h2>
+        <div class="faq-grid">
+          <div class="faq-card">
+            <h3>فتح الأكواد</h3>
+            <p>يُفتح كود كل فيديو تلقائياً بعد إتمام مدته بالوقت الحقيقي.</p>
+          </div>
+          <div class="faq-card">
+            <h3>الصلاحية والتوفر</h3>
+            <p>الأكواد مجتمعية وقد تخضع لحدود استخدام أو تغييرات حسب حملات القناة.</p>
+          </div>
+          <div class="faq-card">
+            <h3>آخر تحديث</h3>
+            <p>آخر مراجعة للقائمة: 30 ديسمبر 2026 — التقدم يُحفظ محلياً في متصفحك.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottom-footer">
+      <div>Developed by <span>Spider TV</span></div>
+      <button class="footer-link-btn" id="openPolicyBtn" type="button">إخلاء المسؤولية والسياسة</button>
+    </footer>
+  </div>
+
+  <!-- Rules Modal -->
+  <div class="modal-backdrop" id="rulesModal">
+    <div class="modal-card">
+      <h2>قوانين الحصول على الأكواد</h2>
+      <ul class="rules-list">
+        <li>1. اشترك في قناة Spider TV وسجّل اسمك ولغتك للدخول.</li>
+        <li>2. اضغط على الفيديو لفتحه في يوتيوب؛ يبدأ العد تلقائياً ويستمر بالوقت الحقيقي.</li>
+        <li>3. عند العودة للموقع يُحدَّث التقدم فوراً، وإذا انتهت المدة يُفتح الكود تلقائياً.</li>
+        <li>4. بعد فتح الكود يمكنك نسخه واستخدامه مباشرة.</li>
+      </ul>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="closeRulesBtn" type="button">فهمت</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gate Modal -->
+  <div class="modal-backdrop" id="gateModal">
+    <div class="modal-card">
+      <h2 id="gateTitle">تسجيل الدخول إلى Spider TV</h2>
+      <p class="desc" id="gateDesc">اكتب اسمك واختر لغتك، ثم اشترك في القناة لفتح الموقع.</p>
+
+      <div class="field-group">
+        <label for="userNameInput" id="nameLabel">اسمك</label>
+        <input type="text" id="userNameInput" placeholder="مثال: أحمد" maxlength="32" />
+      </div>
+
+      <div class="field-group">
+        <label for="gateLangSelect" id="langLabel">اختر اللغة</label>
+        <select id="gateLangSelect">
+          <option value="ar">العربية (AR)</option>
+          <option value="en">English (EN)</option>
+          <option value="fr">Français (FR)</option>
+          <option value="de">Deutsch (DE)</option>
+        </select>
+      </div>
+
+      <div class="btn-row">
+        <a
+          class="btn btn-youtube"
+          id="subscribeBtn"
+          href="https://www.youtube.com/@SpiderTV-1st?sub_confirmation=1"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          اشتراك في القناة
+        </a>
+      </div>
+
+      <div class="sub-check-note" id="subStatusNote"></div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="enterSiteBtn" type="button" disabled>دخول للموقع</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Welcome Modal -->
+  <div class="modal-backdrop" id="welcomeModal">
+    <div class="modal-card">
+      <h2 id="welcomeTitle">مرحباً بك</h2>
+      <p class="desc" id="welcomeMessage"></p>
+      <p class="desc" id="sharePrompt" style="color:#f8fafc;font-weight:700;">
+        شارك الموقع مع أصدقائك لربح كود شدات مجاني
+      </p>
+      <div class="share-box" id="shareUrlBox"></div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="copyShareBtn" type="button">نسخ الرابط</button>
+        <button class="btn btn-gold" id="nativeShareBtn" type="button">مشاركة</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="welcomeOkBtn" type="button">حسناً</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Policy Modal -->
+  <div class="modal-backdrop" id="policyModal">
+    <div class="modal-card">
+      <h2>إخلاء المسؤولية والسياسة</h2>
+      <p class="desc">
+        هذا الموقع مبادرة مجتمعية تابعة لقناة Spider TV ولا يمثل جهة رسمية للعبة PUBG Mobile أو Krafton.
+        نستخدم التخزين المحلي (localStorage) لحفظ اسمك ولغتك وتقدمك فقط دون إرسال بيانات حساسة لخوادم خارجية.
+      </p>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="closePolicyBtn" type="button">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = "spider_tv_uc_hub_v11";
+    const SCHEMA_VERSION = 5;
+
+    const VIDEOS = [
+      { id: "0-R5vl3nraA", url: "https://youtu.be/0-R5vl3nraA?si=4hE8Qc7S6e8FbE1g", title: "هل ببجي نسخة الشدات حقيقة أم كذب ؟🤔 كشف الحقيقة الكاملة وراء ببجي نسخة الشدات 🔥 | ببجي موبايل", views: "103K", age: "7 أشهر", duration: "8:46", code: "iFQAgcDQ2M2e36EdQf" },
+      { id: "TlfajI95sFY", url: "https://youtu.be/TlfajI95sFY?si=gx3C6gY4HipJ_3lX", title: "خليت شات جي بي تي يشحنلي 1500 شدة مجاناً 😍 متوقعتش أنه يشحنلي 🤯| ببجي موبايل", views: "141K", age: "4 أشهر", duration: "8:03", code: "iFQAgEDs2i2735B3x6" },
+      { id: "fyjzPWuGhiM", url: "https://youtu.be/fyjzPWuGhiM?si=czaZ5ObRZolMSauq", title: "عملت لعبة زي ببجي بدون خبرة في البرمجة وانصدمت من أرباح اللعبه 🤑 | ببجي موبايل", views: "80K", age: "6 أشهر", duration: "8:40", code: "iFQAgSDi2d2f35CaL9" },
+      { id: "30axHlPDQiU", url: "https://youtu.be/30axHlPDQiU?si=02T4YGWINAUxqotC", title: "خليت شات جي بي تي يعطيني حساب ببجي مجانا 😍 طلع حقيقي 😱 | تسريبات ببجي", views: "178K", age: "4 أشهر", duration: "8:03", code: "iFQAgQD22h2b3bEb95" },
+      { id: "nNS3es2-Ys8", url: "https://youtu.be/nNS3es2-Ys8?si=jRf6I7TuGdrFgFgx", title: "واخيرا اول ربح من لعبتي الجديدة بدون خبرة برمجية 🤑 نتيجة غير متوقعة 🔥 | ببجي موبايل", views: "81K", age: "5 أشهر", duration: "9:51", code: "dSB4SgR32J2b3bA3V0" },
+      { id: "1LN8n9umUi8", url: "https://youtu.be/1LN8n9umUi8?si=itCQpl0yoNaG9p1O", title: "سر واحد سيجعلك تحصل علي الكونكر خلال 12 ساعة فقط 🔥 افضل نصائح للكونكر 😍 | ببجي موبايل", views: "24K", age: "5 أشهر", duration: "11:06", code: "nX9jJ4xR2t223843s8" },
+      { id: "WSwquY64BMQ", url: "https://youtu.be/WSwquY64BMQ?si=B-J2Lx1z4z16fpm7", title: "سر واحد سيجعلك تحصل علي الكونكر خلال يومين فقط 🔥 افضل نصائح للكونكر 😍 | ببجي موبايل", views: "35K", age: "3 أشهر", duration: "8:10", code: "2k7X66KZ2g2a394abe" },
+      { id: "FgGlCqtlp8I", url: "https://youtu.be/FgGlCqtlp8I?si=2J5doHvMP7iLEkKG", title: "شحنت 1200 شدة مجاناً بالاثبات 😍شرح كامل🔥 اسمع اول دقيقة وهتستفاد ‼️| تسريبات ببجي", views: "22K", age: "6 أشهر", duration: "13:09", code: "2k7X6WKU2A233330y3" },
+      { id: "VcBj_oS1WuU", url: "https://youtu.be/VcBj_oS1WuU?si=wVEK4ALh3XIMn-wg", title: "هل تطبيق ال 120 فريم حقيقة ولا كذب ؟ 🤔 كشف الحقيقة الكاملة 🔥 | ببجي موبايل", views: "11K", age: "6 أشهر", duration: "8:09", code: "VQvXd8MD242136KbR5" },
+      { id: "Mp7W0_aOKE0", url: "https://youtu.be/Mp7W0_aOKE0?si=yPdca2nWpP3Nd5Ch", title: "رسمياً دة اخر يوم للعبة ببجي 😔 النهاية ...💔 | ببجي موبايل", views: "10K", age: "5 أشهر", duration: "10:27", code: "LrQG3SmP2w283821Ue" },
+      { id: "KZNN43jY6xM", url: "https://youtu.be/KZNN43jY6xM?si=uHVFuEsA-vDKrap6", title: "جربت كل الطرق لشحن 100.000 شدة خلال 24 ساعة 🔥 النتيجة صدمتني 🤯 | ببجي موبايل", views: "4.3K", age: "3 أيام", duration: "8:04", code: "VQvXdpMR2F293fK4V8" },
+      { id: "MRJ3KUoR3SI", url: "https://youtu.be/MRJ3KUoR3SI?si=DEusK46jnBdOp3j6", title: "اقسم بالله شحنت 3000 شدة مجاناً + الاثبات ✅| تسريبات ببجي", views: "3.2K", age: "شهر", duration: "8:04", code: "VQvXdiMu2e2f33HfY6" },
+      { id: "WGJq13S8ym8", url: "https://youtu.be/WGJq13S8ym8?si=V4SEIop6-0_Yp2XY", title: "جبت السلاح الجديد 🔥 جبت مثيكات أسطورية 🤩 رحلة تطوير حسابي بأقل تكلفة في ببجي 😍 | تسريبات ببجي", views: "3.8K", age: "9 أشهر", duration: "8:58", code: "uABpQYUE2k25366en3" },
+      { id: "WG66KA-_cqE", url: "https://youtu.be/WG66KA-_cqE?si=BaI62sVfzPisvS1b", title: "طورت حسابي من فقير الي غني ب 300 شدة فقط 🤯 اشتريت اقوي AUG 🔥 | ببجي موبايل", views: "4.8K", age: "6 أشهر", duration: "8:42", code: "uABpQkUU2t2b3971C2" },
+      { id: "sMd2cuLJq1Q", url: "https://youtu.be/sMd2cuLJq1Q?si=UlXPMS7xO94C5Y8f", title: "ختمت بدلة اكس الجديدة ب 2000 شدة 🔥 اترو شافط الحظ 😂 | تسريبات ببجي", views: "11K", age: "8 أشهر", duration: "17:43", code: "uABpQ4U62T253a65bd" },
+      { id: "IVPhIqI6_l8", url: "https://youtu.be/IVPhIqI6_l8?si=Vz2TzF-GHr9K1cgm", title: "شحنت 3000 شدة 🔥 فتحت الرويال باس وطريق الجائزة 😍 رحلة تطوير الحساب 🤩 | تسريبات ببجي", views: "3.6K", age: "9 أشهر", duration: "10:10", code: "uABpQnUr2N273561K8" },
+      { id: "USg9hYkH1HY", url: "https://youtu.be/USg9hYkH1HY?si=af7kDOQ-m2bh8Q6k", title: "ختمت بدلة X الجديدة ب500 شدة فقط 😱 تفتيح بكجات ببجي 😍| تفتيح بكجات ببجي", views: "3K", age: "4 أشهر", duration: "10:53", code: "uABpQ3UD26203856r7" },
+      { id: "wYb30V-EgOc", url: "https://youtu.be/wYb30V-EgOc?si=f1g_3PXSYJ6cooxx", title: "تفتيح بكج الامفور الجوكر 😍 عودة بدلة المطافي 😱 تفتيح بكج الذكرى السنوية الثامنة 🔥 | تسريبات ببجي", views: "3.5K", age: "9 أشهر", duration: "12:58", code: "uABpQQUn2Q2a3f6d47" },
+      { id: "wqexQA6DooM", url: "https://youtu.be/wqexQA6DooM?si=8d_SzrzhJNpjV6wb", title: "تفتح بكدج الصندوق المميز الجديد 😍 حصلت 3 قطع متيريال مجانا 🔥 الحظ اسطوري ✅ | ببجي موبايل", views: "3.2K", age: "2025", duration: "19:43", code: "uABpQeUs2t203e59y2" },
+      { id: "meDE5KXR3Uo", url: "https://youtu.be/meDE5KXR3Uo?si=VMCiYsGqrmPNNmM1", title: "هل يوجد طريقة لشحن شدات ببجي مجانا ؟ 🤑 كشف الحقيقة الكاملة 🔥 | ببجي موبايل", views: "6.5K", age: "2026", duration: "8:55", code: "uABpQLUj2m2c346d33" }
+    ];
+
+    const I18N = {
+      ar: {
+        dir: "rtl", promo: "اربح شدات مجانا", rulesBtn: "القوانين",
+        greeting: (name, done, total) => `هلا ${name} — انت كملت ${done} / ${total}`,
+        sectionTitle: "فيديوهات مكافآت الشدات (20 فيديو)",
+        sectionDesc: "اضغط على أي فيديو لفتحه في يوتيوب؛ يبدأ العد تلقائياً ويستمر بالوقت الحقيقي حتى انتهاء مدة الفيديو للحصول علي المكافأة.",
+        gateTitle: "تسجيل الدخول إلى Spider TV", gateDesc: "اكتب اسمك واختر لغتك، ثم اشترك في القناة لفتح الموقع.",
+        nameLabel: "اسمك", namePlaceholder: "مثال: أحمد", langLabel: "اختر اللغة",
+        subscribeBtn: "اشتراك في القناة", subWait: "تم فتح القناة... ارجع إلى هنا بعد الاشتراك لتفعيل الدخول.",
+        subVerified: "تم تأكيد الاشتراك! يمكنك الدخول الآن.", enterSiteBtn: "دخول للموقع",
+        welcomeTitle: "رسالة ترحيب", welcomeBody: (name) => `مرحبا ${name} في موقع Spider TV لربح شدات ببجي مجانا`,
+        sharePrompt: "شارك الموقع مع أصدقائك لربح كود شدات مجاني", copyBtn: "نسخ", copied: "تم النسخ بنجاح!",
+        shareBtn: "مشاركة", okBtn: "حسناً", viewsLabel: "مشاهدات", progressLabel: "التقدم",
+        completedBadge: "مكتمل", lockedHint: (rem) => `المتبقي: ${rem} — افتح الفيديو ليبدأ العد تلقائياً`,
+        runningHint: (rem) => `جاري العد تلقائياً... المتبقي ${rem}`,
+        unlockedHint: "تم فتح الكود بنجاح!",
+        trackingToast: "تم فتح الفيديو — العد شغال تلقائياً بالوقت الحقيقي.",
+        lockedBadge: "مقفول", readyBadge: "جاهز", copiedBadge: "تم نسخه", runningBadge: "جاري العد",
+        searchPlaceholder: "ابحث عن فيديو أو كود...", filterAll: "الكل", filterIncomplete: "غير مكتمل", filterCompleted: "مكتمل",
+        overallLabel: "التقدم الكلي", noResults: "لا توجد فيديوهات مطابقة للبحث أو التصفية.",
+        retryThumb: "إعادة تحميل الصورة",
+        milestoneToast: (n) => `إنجاز جديد: أكملت ${n} فيديوهات!`
+      },
+      en: {
+        dir: "ltr", promo: "Win Free UC", rulesBtn: "Rules",
+        greeting: (name, done, total) => `Hi ${name} — completed ${done} / ${total}`,
+        sectionTitle: "UC Reward Videos (20 Videos)",
+        sectionDesc: "Click any video to open on YouTube; timer starts automatically and runs in real time.",
+        gateTitle: "Sign in to Spider TV", gateDesc: "Enter your name and choose your language, then subscribe to unlock the site.",
+        nameLabel: "Your Name", namePlaceholder: "e.g. Ahmed", langLabel: "Choose Language",
+        subscribeBtn: "Subscribe to Channel", subWait: "Channel opened... return here after subscribing to enable entry.",
+        subVerified: "Subscription confirmed! You can enter now.", enterSiteBtn: "Enter Site",
+        welcomeTitle: "Welcome", welcomeBody: (name) => `Welcome ${name} to Spider TV free PUBG UC rewards hub`,
+        sharePrompt: "Share the site with your friends to win a free UC code", copyBtn: "Copy", copied: "Copied!",
+        shareBtn: "Share", okBtn: "OK", viewsLabel: "views", progressLabel: "Progress",
+        completedBadge: "Completed", lockedHint: (rem) => `Remaining: ${rem} — open video to auto-count`,
+        runningHint: (rem) => `Auto-counting... ${rem} left`,
+        unlockedHint: "Code unlocked!",
+        trackingToast: "Video opened — timer is running automatically in real time.",
+        lockedBadge: "Locked", readyBadge: "Ready", copiedBadge: "Copied", runningBadge: "Counting",
+        searchPlaceholder: "Search video or code...", filterAll: "All", filterIncomplete: "In Progress", filterCompleted: "Completed",
+        overallLabel: "Overall Progress", noResults: "No videos match your search or filter.",
+        retryThumb: "Retry Image",
+        milestoneToast: (n) => `Milestone unlocked: ${n} videos completed!`
+      },
+      fr: {
+        dir: "ltr", promo: "Gagnez des UC gratuits", rulesBtn: "Règles",
+        greeting: (name, done, total) => `Salut ${name} — terminé ${done} / ${total}`,
+        sectionTitle: "Vidéos Récompenses UC (20 Vidéos)",
+        sectionDesc: "Cliquez pour ouvrir sur YouTube ; le minuteur démarre et tourne en temps réel.",
+        gateTitle: "Connexion à Spider TV", gateDesc: "Entrez votre nom et votre langue, puis abonnez-vous pour accéder au site.",
+        nameLabel: "Votre nom", namePlaceholder: "ex. Ahmed", langLabel: "Choisir la langue",
+        subscribeBtn: "S'abonner à la chaîne", subWait: "Chaîne ouverte... revenez après abonnement pour activer l'accès.",
+        subVerified: "Abonnement confirmé ! Vous pouvez entrer.", enterSiteBtn: "Entrer sur le site",
+        welcomeTitle: "Bienvenue", welcomeBody: (name) => `Bienvenue ${name} sur Spider TV pour gagner des UC PUBG gratuits`,
+        sharePrompt: "Partagez le site avec vos amis pour gagner un code UC gratuit", copyBtn: "Copier", copied: "Copié !",
+        shareBtn: "Partager", okBtn: "OK", viewsLabel: "vues", progressLabel: "Progression",
+        completedBadge: "Terminé", lockedHint: (rem) => `Restant : ${rem} — ouvrir la vidéo pour lancer`,
+        runningHint: (rem) => `Décompte actif... ${rem} restant`,
+        unlockedHint: "Code débloqué !",
+        trackingToast: "Vidéo ouverte — minuteur actif en temps réel.",
+        lockedBadge: "Verrouillé", readyBadge: "Prêt", copiedBadge: "Copié", runningBadge: "En cours",
+        searchPlaceholder: "Rechercher une vidéo ou un code...", filterAll: "Tout", filterIncomplete: "En cours", filterCompleted: "Terminé",
+        overallLabel: "Progression globale", noResults: "Aucune vidéo correspondante.",
+        retryThumb: "Réessayer l'image",
+        milestoneToast: (n) => `Palier atteint : ${n} vidéos terminées !`
+      },
+      de: {
+        dir: "ltr", promo: "Gratis UC gewinnen", rulesBtn: "Regeln",
+        greeting: (name, done, total) => `Hallo ${name} — abgeschlossen ${done} / ${total}`,
+        sectionTitle: "UC-Belohnungsvideos (20 Videos)",
+        sectionDesc: "Auf YouTube öffnen; der Timer läuft automatisch in Echtzeit weiter.",
+        gateTitle: "Anmeldung bei Spider TV", gateDesc: "Name und Sprache wählen und den Kanal abonnieren, um die Seite zu öffnen.",
+        nameLabel: "Dein Name", namePlaceholder: "z. B. Ahmed", langLabel: "Sprache wählen",
+        subscribeBtn: "Kanal abonnieren", subWait: "Kanal geöffnet... nach dem Abo hierher zurückkehren.",
+        subVerified: "Abo bestätigt! Du kannst jetzt eintreten.", enterSiteBtn: "Seite öffnen",
+        welcomeTitle: "Willkommen", welcomeBody: (name) => `Willkommen ${name} bei Spider TV für kostenlose PUBG-UC`,
+        sharePrompt: "Teile die Seite mit Freunden für einen kostenlosen UC-Code", copyBtn: "Kopieren", copied: "Kopiert!",
+        shareBtn: "Teilen", okBtn: "OK", viewsLabel: "Aufrufe", progressLabel: "Fortschritt",
+        completedBadge: "Abgeschlossen", lockedHint: (rem) => `Verbleibend: ${rem} — Video öffnen zum Starten`,
+        runningHint: (rem) => `Timer läuft... noch ${rem}`,
+        unlockedHint: "Code freigeschaltet!",
+        trackingToast: "Video geöffnet — Timer läuft automatisch in Echtzeit.",
+        lockedBadge: "Gesperrt", readyBadge: "Bereit", copiedBadge: "Kopiert", runningBadge: "Läuft",
+        searchPlaceholder: "Video oder Code suchen...", filterAll: "Alle", filterIncomplete: "Offen", filterCompleted: "Fertig",
+        overallLabel: "Gesamtfortschritt", noResults: "Keine passenden Videos gefunden.",
+        retryThumb: "Bild neu laden",
+        milestoneToast: (n) => `Meilenstein: ${n} Videos abgeschlossen!`
+      }
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function formatClock(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            version: SCHEMA_VERSION,
+            registered: Boolean(parsed.registered),
+            subscribed: Boolean(parsed.subscribed),
+            name: typeof parsed.name === "string" ? parsed.name : "",
+            lang: I18N[parsed.lang] ? parsed.lang : "ar",
+            watchedSec: parsed.watchedSec && typeof parsed.watchedSec === "object" ? parsed.watchedSec : {},
+            copiedCodes: parsed.copiedCodes && typeof parsed.copiedCodes === "object" ? parsed.copiedCodes : {},
+            milestones: Array.isArray(parsed.milestones) ? parsed.milestones : [],
+            activeSession: parsed.activeSession && typeof parsed.activeSession === "object" ? parsed.activeSession : null
+          };
+        }
+      } catch (e) {}
+      return {
+        version: SCHEMA_VERSION, registered: false, subscribed: false, name: "", lang: "ar",
+        watchedSec: {}, copiedCodes: {}, milestones: [], activeSession: null
+      };
+    }
+
+    let state = loadState();
+    let currentFilter = "all";
+    let searchQuery = "";
+    let pendingSubCheck = false;
+    let syncInterval = null;
+    let finishTimeout = null;
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function parseDurationSec(dur) {
+      const parts = (dur || "0:00").split(":").map(Number);
+      if (parts.length === 2) return Math.max(10, (parts[0] || 0) * 60 + (parts[1] || 0));
+      return 60;
+    }
+
+    function getCompletedCount() {
+      return VIDEOS.reduce((acc, vid, idx) => {
+        const target = parseDurationSec(vid.duration);
+        return acc + ((state.watchedSec[idx] || 0) >= target ? 1 : 0);
+      }, 0);
+    }
+
+    function checkMilestones(done) {
+      const t = I18N[state.lang] || I18N.ar;
+      [5, 10, 20].forEach((m) => {
+        if (done >= m && !state.milestones.includes(m)) {
+          state.milestones.push(m);
+          saveState();
+          showToast(t.milestoneToast(m));
+        }
+      });
+    }
+
+    function updateOverallMeter() {
+      const done = getCompletedCount();
+      const total = VIDEOS.length;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById("overallStats").textContent = `${done} / ${total} (${pct}%)`;
+      document.getElementById("overallFill").style.width = `${pct}%`;
+      const t = I18N[state.lang] || I18N.ar;
+      document.getElementById("headerGreeting").textContent = t.greeting(state.name || "...", done, total);
+      checkMilestones(done);
+    }
+
+    function handleThumbFallback(img, videoId) {
+      const step = Number(img.dataset.fbStep || "0");
+      const fallbacks = [
+        `https://i.ytimg.com/vi/${videoId}/sddefault.jpg`,
+        `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`,
+        `https://i.ytimg.com/vi/${videoId}/default.jpg`
+      ];
+      const link = img.closest(".thumb-link");
+      if (step < fallbacks.length) {
+        img.dataset.fbStep = String(step + 1);
+        img.src = fallbacks[step];
+      } else if (link) {
+        link.classList.remove("loading");
+        link.classList.add("failed");
+      }
+    }
+
+    function updateCardUI(index) {
+      const card = document.querySelector(`.video-card[data-idx="${index}"]`);
+      if (!card) return;
+      const vid = VIDEOS[index];
+      const target = parseDurationSec(vid.duration);
+      const watched = Math.min(target, state.watchedSec[index] || 0);
+      const unlocked = watched >= target;
+      const remaining = Math.max(0, target - watched);
+      const pct = unlocked ? 100 : Math.min(99, Math.floor((watched / target) * 100));
+      const isRunning = Boolean(state.activeSession && state.activeSession.idx === index && !unlocked);
+      const t = I18N[state.lang] || I18N.ar;
+
+      card.classList.toggle("completed", unlocked);
+      card.classList.toggle("tracking", isRunning);
+      card.querySelector(".progress-fill").style.width = `${pct}%`;
+      card.querySelector(".progress-pct").textContent = `${pct}%`;
+
+      const codeBox = card.querySelector(".code-box");
+      const copyBtn = card.querySelector(".copy-code-btn");
+      const hint = card.querySelector(".watch-hint");
+      const badge = card.querySelector(".code-badge");
+
+      codeBox.classList.toggle("locked", !unlocked);
+      copyBtn.disabled = !unlocked;
+
+      if (unlocked) {
+        hint.textContent = t.unlockedHint;
+      } else if (isRunning) {
+        hint.textContent = t.runningHint(formatClock(remaining));
+      } else {
+        hint.textContent = t.lockedHint(formatClock(remaining));
+      }
+
+      badge.classList.remove("ready", "copied", "running");
+      if (!unlocked) {
+        if (isRunning) {
+          badge.textContent = t.runningBadge;
+          badge.classList.add("running");
+        } else {
+          badge.textContent = t.lockedBadge;
+        }
+      } else if (state.copiedCodes[index]) {
+        badge.textContent = t.copiedBadge;
+        badge.classList.add("copied");
+      } else {
+        badge.textContent = t.readyBadge;
+        badge.classList.add("ready");
+      }
+    }
+
+    function syncActiveSession() {
+      const session = state.activeSession;
+      if (!session) return;
+
+      const idx = Number(session.idx);
+      const vid = VIDEOS[idx];
+      if (!vid) {
+        state.activeSession = null;
+        saveState();
+        return;
+      }
+
+      const targetSec = parseDurationSec(vid.duration);
+      const baseWatched = Math.min(targetSec, Number(session.baseWatched || 0));
+      const elapsedSec = Math.max(0, Math.floor((Date.now() - Number(session.startedAt || Date.now())) / 1000));
+      const nextWatched = Math.min(targetSec, baseWatched + elapsedSec);
+
+      state.watchedSec[idx] = nextWatched;
+      updateCardUI(idx);
+      updateOverallMeter();
+
+      if (nextWatched >= targetSec) {
+        state.activeSession = null;
+        saveState();
+        clearInterval(syncInterval);
+        clearTimeout(finishTimeout);
+        syncInterval = null;
+        finishTimeout = null;
+        renderVideos();
+        const t = I18N[state.lang] || I18N.ar;
+        showToast(t.unlockedHint);
+      } else {
+        saveState();
+      }
+    }
+
+    function startSyncLoop() {
+      clearInterval(syncInterval);
+      clearTimeout(finishTimeout);
+      if (!state.activeSession) return;
+
+      syncActiveSession();
+      const session = state.activeSession;
+      if (!session) return;
+
+      const vid = VIDEOS[Number(session.idx)];
+      if (vid) {
+        const targetSec = parseDurationSec(vid.duration);
+        const remainingMs = Math.max(0, (Number(session.startedAt) + (targetSec - Number(session.baseWatched || 0)) * 1000) - Date.now());
+        finishTimeout = setTimeout(syncActiveSession, remainingMs + 50);
+      }
+      syncInterval = setInterval(syncActiveSession, 1000);
+    }
+
+    function startWatchTimer(index) {
+      const vid = VIDEOS[index];
+      if (!vid) return;
+      const targetSec = parseDurationSec(vid.duration);
+      const alreadyWatched = Math.min(targetSec, state.watchedSec[index] || 0);
+      if (alreadyWatched >= targetSec) return;
+
+      state.activeSession = {
+        idx: index,
+        startedAt: Date.now(),
+        baseWatched: alreadyWatched,
+        targetSec
+      };
+      saveState();
+      startSyncLoop();
+      renderVideos();
+      const t = I18N[state.lang] || I18N.ar;
+      showToast(t.trackingToast);
+    }
+
+    function applyLanguage() {
+      const lang = I18N[state.lang] ? state.lang : "ar";
+      const t = I18N[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+
+      document.getElementById("headerLangSelect").value = lang;
+      document.getElementById("gateLangSelect").value = lang;
+      document.getElementById("promoBadge").textContent = t.promo;
+      document.getElementById("openRulesBtn").textContent = t.rulesBtn;
+      document.getElementById("sectionTitle").textContent = t.sectionTitle;
+      document.getElementById("sectionDesc").textContent = t.sectionDesc;
+      document.getElementById("searchInput").placeholder = t.searchPlaceholder;
+      document.getElementById("filterAll").textContent = t.filterAll;
+      document.getElementById("filterIncomplete").textContent = t.filterIncomplete;
+      document.getElementById("filterCompleted").textContent = t.filterCompleted;
+      document.getElementById("overallLabel").textContent = t.overallLabel;
+
+      document.getElementById("gateTitle").textContent = t.gateTitle;
+      document.getElementById("gateDesc").textContent = t.gateDesc;
+      document.getElementById("nameLabel").textContent = t.nameLabel;
+      document.getElementById("userNameInput").placeholder = t.namePlaceholder;
+      document.getElementById("langLabel").textContent = t.langLabel;
+      document.getElementById("subscribeBtn").textContent = t.subscribeBtn;
+      document.getElementById("enterSiteBtn").textContent = t.enterSiteBtn;
+
+      const subNote = document.getElementById("subStatusNote");
+      if (state.subscribed) subNote.textContent = t.subVerified;
+      else if (pendingSubCheck) subNote.textContent = t.subWait;
+
+      document.getElementById("welcomeTitle").textContent = t.welcomeTitle;
+      document.getElementById("welcomeMessage").textContent = t.welcomeBody(state.name || "");
+      document.getElementById("sharePrompt").textContent = t.sharePrompt;
+      document.getElementById("copyShareBtn").textContent = t.copyBtn;
+      document.getElementById("nativeShareBtn").textContent = t.shareBtn;
+      document.getElementById("welcomeOkBtn").textContent = t.okBtn;
+
+      updateOverallMeter();
+      renderVideos();
+    }
+
+    function renderVideos() {
+      const grid = document.getElementById("videosGrid");
+      const t = I18N[state.lang] || I18N.ar;
+      grid.innerHTML = "";
+
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = VIDEOS.map((vid, idx) => ({ vid, idx })).filter(({ vid, idx }) => {
+        const target = parseDurationSec(vid.duration);
+        const unlocked = (state.watchedSec[idx] || 0) >= target;
+        if (currentFilter === "completed" && !unlocked) return false;
+        if (currentFilter === "incomplete" && unlocked) return false;
+        if (q && !vid.title.toLowerCase().includes(q) && !vid.code.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (!filtered.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = t.noResults;
+        grid.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach(({ vid, idx }) => {
+        const target = parseDurationSec(vid.duration);
+        const watched = Math.min(target, state.watchedSec[idx] || 0);
+        const unlocked = watched >= target;
+        const remaining = Math.max(0, target - watched);
+        const pct = unlocked ? 100 : Math.min(99, Math.floor((watched / target) * 100));
+        const isRunning = Boolean(state.activeSession && state.activeSession.idx === idx && !unlocked);
+        const thumbUrl = `https://i.ytimg.com/vi/${encodeURIComponent(vid.id)}/hqdefault.jpg`;
+        const safeTitle = escapeHtml(vid.title);
+        const safeCode = escapeHtml(vid.code);
+        const safeUrl = escapeHtml(vid.url);
+        const badgeText = !unlocked ? (isRunning ? t.runningBadge : t.lockedBadge) : (state.copiedCodes[idx] ? t.copiedBadge : t.readyBadge);
+        const badgeClass = !unlocked ? (isRunning ? "running" : "") : (state.copiedCodes[idx] ? "copied" : "ready");
+        const hintText = unlocked ? t.unlockedHint : (isRunning ? t.runningHint(formatClock(remaining)) : t.lockedHint(formatClock(remaining)));
+
+        const card = document.createElement("article");
+        card.className = `video-card ${unlocked ? "completed" : ""} ${isRunning ? "tracking" : ""}`;
+        card.dataset.idx = idx;
+
+        card.innerHTML = `
+          <a class="thumb-link loading" href="${safeUrl}" target="_blank" rel="noopener noreferrer" data-video-idx="${idx}">
+            <img
+              src="${thumbUrl}" alt="${safeTitle}" loading="lazy"
+              onload="this.closest('.thumb-link').classList.remove('loading','failed')"
+              onerror="handleThumbFallback(this, '${escapeHtml(vid.id)}')"
+            />
+            <button class="retry-thumb-btn" type="button" data-retry-vid="${escapeHtml(vid.id)}">${escapeHtml(t.retryThumb)}</button>
+            <span class="play-overlay"><span class="play-circle">▶</span></span>
+            <span class="status-tag">${escapeHtml(t.completedBadge)}</span>
+            <span class="duration-tag">${escapeHtml(vid.duration)}</span>
+          </a>
+          <div class="video-body">
+            <div class="video-meta-row">
+              <img
+                class="mini-avatar"
+                src="https://yt3.googleusercontent.com/ytc/AIdro_kSpiderTV=s176-c-k-c0x00ffffff-no-rj"
+                alt="Spider TV" onerror="this.style.display='none'"
+              />
+              <a class="video-title" href="${safeUrl}" target="_blank" rel="noopener noreferrer" data-video-idx="${idx}">
+                ${safeTitle}
+              </a>
+            </div>
+            <div class="video-stats">
+              <span>Spider TV</span><span>•</span>
+              <span>${escapeHtml(vid.views)} ${escapeHtml(t.viewsLabel)}</span><span>•</span>
+              <span>${escapeHtml(vid.age)}</span>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-label-row">
+                <span>${escapeHtml(t.progressLabel)}</span>
+                <span class="progress-pct">${pct}%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${pct}%"></div>
+              </div>
+            </div>
+            <div class="code-status-row">
+              <span>Code Status</span>
+              <span class="code-badge ${badgeClass}">${escapeHtml(badgeText)}</span>
+            </div>
+            <div class="code-box ${unlocked ? "" : "locked"}">
+              <span class="code-value">${safeCode}</span>
+              <button class="copy-code-btn" type="button" ${unlocked ? "" : "disabled"} data-code="${safeCode}" data-idx="${idx}">
+                ${escapeHtml(t.copyBtn)}
+              </button>
+            </div>
+            <div class="watch-hint">${escapeHtml(hintText)}</div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openGateModal() {
+      document.getElementById("appShell").classList.add("blurred");
+      document.getElementById("gateModal").classList.add("active");
+      document.getElementById("userNameInput").value = state.name || "";
+      document.getElementById("enterSiteBtn").disabled = !(state.subscribed && (state.name || "").trim().length > 0);
+    }
+
+    function openWelcomeModal() {
+      const shell = document.getElementById("appShell");
+      const welcome = document.getElementById("welcomeModal");
+      document.getElementById("shareUrlBox").textContent = window.location.href;
+      shell.classList.add("blurred");
+      setTimeout(() => welcome.classList.add("active"), 500);
+    }
+
+    function closeWelcomeModal() {
+      document.getElementById("welcomeModal").classList.remove("active");
+      document.getElementById("appShell").classList.remove("blurred");
+    }
+
+    function closeRulesModal() {
+      document.getElementById("rulesModal").classList.remove("active");
+      document.getElementById("appShell").classList.remove("blurred");
+    }
+
+    function closeAllOptionalModals() {
+      document.getElementById("policyModal").classList.remove("active");
+      closeRulesModal();
+      if (document.getElementById("welcomeModal").classList.contains("active")) closeWelcomeModal();
+    }
+
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAllOptionalModals(); });
+
+    document.getElementById("openRulesBtn").addEventListener("click", () => {
+      document.getElementById("appShell").classList.add("blurred");
+      document.getElementById("rulesModal").classList.add("active");
+    });
+    document.getElementById("closeRulesBtn").addEventListener("click", closeRulesModal);
+    document.getElementById("rulesModal").addEventListener("click", (e) => { if (e.target.id === "rulesModal") closeRulesModal(); });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => { searchQuery = e.target.value; renderVideos(); });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderVideos();
+      });
+    });
+
+    document.getElementById("openPolicyBtn").addEventListener("click", () => { document.getElementById("policyModal").classList.add("active"); });
+    document.getElementById("closePolicyBtn").addEventListener("click", () => { document.getElementById("policyModal").classList.remove("active"); });
+
+    document.getElementById("userNameInput").addEventListener("input", (e) => {
+      state.name = e.target.value.trim();
+      document.getElementById("enterSiteBtn").disabled = !(state.subscribed && state.name.length > 0);
+    });
+
+    document.getElementById("gateLangSelect").addEventListener("change", (e) => { state.lang = e.target.value; saveState(); applyLanguage(); });
+    document.getElementById("headerLangSelect").addEventListener("change", (e) => { state.lang = e.target.value; saveState(); applyLanguage(); });
+
+    document.getElementById("subscribeBtn").addEventListener("click", () => {
+      pendingSubCheck = true;
+      const t = I18N[state.lang] || I18N.ar;
+      document.getElementById("subStatusNote").textContent = t.subWait;
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && state.activeSession) startSyncLoop();
+      if (!document.hidden && pendingSubCheck) {
+        pendingSubCheck = false;
+        state.subscribed = true;
+        saveState();
+        const t = I18N[state.lang] || I18N.ar;
+        document.getElementById("subStatusNote").textContent = t.subVerified;
+        const nameVal = document.getElementById("userNameInput").value.trim();
+        if (nameVal) state.name = nameVal;
+        document.getElementById("enterSiteBtn").disabled = !(state.subscribed && state.name.length > 0);
+      }
+    });
+
+    window.addEventListener("focus", () => { if (state.activeSession) startSyncLoop(); });
+
+    document.getElementById("enterSiteBtn").addEventListener("click", () => {
+      const nameVal = document.getElementById("userNameInput").value.trim();
+      if (!nameVal || !state.subscribed) return;
+      state.name = nameVal;
+      state.registered = true;
+      saveState();
+      applyLanguage();
+      document.getElementById("gateModal").classList.remove("active");
+      openWelcomeModal();
+    });
+
+    document.getElementById("copyShareBtn").addEventListener("click", async () => {
+      const t = I18N[state.lang] || I18N.ar;
+      try { await navigator.clipboard.writeText(window.location.href); showToast(t.copied); } catch (e) { showToast(window.location.href); }
+    });
+
+    document.getElementById("nativeShareBtn").addEventListener("click", async () => {
+      const t = I18N[state.lang] || I18N.ar;
+      if (navigator.share) {
+        try { await navigator.share({ title: "Spider TV", text: t.welcomeBody(state.name), url: window.location.href }); } catch (e) {}
+      } else {
+        try { await navigator.clipboard.writeText(window.location.href); } catch (e) {}
+        showToast(t.copied);
+      }
+    });
+
+    document.getElementById("welcomeOkBtn").addEventListener("click", closeWelcomeModal);
+
+    document.getElementById("videosGrid").addEventListener("click", async (e) => {
+      const retryBtn = e.target.closest("[data-retry-vid]");
+      if (retryBtn) {
+        e.preventDefault();
+        const link = retryBtn.closest(".thumb-link");
+        const img = link && link.querySelector("img");
+        if (img && link) {
+          link.classList.remove("failed");
+          link.classList.add("loading");
+          img.dataset.fbStep = "0";
+          img.src = `https://i.ytimg.com/vi/${encodeURIComponent(retryBtn.dataset.retryVid)}/hqdefault.jpg?t=${Date.now()}`;
+        }
+        return;
+      }
+
+      const link = e.target.closest("[data-video-idx]");
+      if (link) {
+        startWatchTimer(Number(link.dataset.videoIdx));
+        return;
+      }
+
+      const copyBtn = e.target.closest(".copy-code-btn");
+      if (copyBtn && !copyBtn.disabled) {
+        const t = I18N[state.lang] || I18N.ar;
+        const idx = Number(copyBtn.dataset.idx);
+        try { await navigator.clipboard.writeText(copyBtn.dataset.code); } catch (err) {}
+        state.copiedCodes[idx] = true;
+        saveState();
+        updateCardUI(idx);
+        showToast(`${t.copied} (${copyBtn.dataset.code})`);
+      }
+    });
+
+    applyLanguage();
+    startSyncLoop();
+    if (!state.registered) openGateModal();
+  </script>
+</body>
+</html>
